@@ -59,13 +59,13 @@ public class CivicBridgeLoginController {
         return "User/login";
     }
 
-    @GetMapping("/CivicBridge_App_Demo.html")
-    public String showDashboard() {
-        return "User/CivicBridge_App_Demo";
-    }
-
     @DeleteMapping("/delete/{userId}")
     public void deleteUser(@PathVariable int userId) {
         userRepo.deleteById(userId);
     }
-}
+
+    @GetMapping("/confirm-logout")
+    public String showLogoutConfirmation() {
+        return "User/confirm-logout";
+    }
+} 
